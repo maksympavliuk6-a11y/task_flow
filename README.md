@@ -1,11 +1,11 @@
 # A tasks management app`s backend with JWT authorization, Dependency Injection, data validation using pydantic models, database operating with aiosqlite and roles(admin/user)
 
 ## Project structure:
-Below main "taskflow" folder there is a "main" file, "static" folder(space for a fronted which is empty) and "app" folder where all features take place and work together:
-    -api(endopints, dependecy, authorization, authtentication table creation if not exists)
-    -service(data processing)
-    -repository(updating database and fetching data from there, giving it to other "layers")
-    -models.py(pydantic models' spot, data validation)
+Below main "taskflow" folder there is a "main" file, "static" folder(space for a fronted which is empty) and "app" folder where all features take place and work together:\n
+    \n-api(endopints, dependecy, authorization, authtentication table creation if not exists)
+    \n-service(data processing)
+    \n-repository(updating database and fetching data from there, giving it to other "layers")
+    \n-models.py(pydantic models' spot, data validation)
 ## JWT authorization:
 Takes place in api\routers\service\auth.py where token is created whith HS256 algorithm after finding a user. Afterwards, the token is returned to routers\auth.py where is a endpoint responsible for loggining in.
 ## Dependency Injection:
