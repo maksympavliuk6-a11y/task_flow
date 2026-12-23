@@ -7,7 +7,7 @@ Below main "taskflow" folder there is a "main" file, "static" folder(space for a
     -repository(updating database and fetching data from there, giving it to other "layers")<br />
     -models.py(pydantic models' spot, data validation)<br />
 ## JWT authorization:
-Takes place in api\routers\service\auth.py where token is created with HS256 algorithm after finding a user. Afterward, the token is returned to routers\auth.py where is a endpoint responsible for logging in.
+Takes place in api\routers\service\auth.py where token is created with HS256 algorithm after finding a user. Afterward, the token is returned to routers\auth.py where is an endpoint responsible for logging in.
 ## Dependency Injection:
 Dependency injection remains in routers/dependency.py. Database connection(get_db), Authentication(current_user) and Authorization(current_admin_user, checks whether a user is admin and has access for a targeted endpoint) of this project rely on this file.
 The current_admin_user() has the injected current_user() which means the function first authenticates a user, then checks his role and decides whether to raise 403 Error "Forbidden" or execute the endpoint.
