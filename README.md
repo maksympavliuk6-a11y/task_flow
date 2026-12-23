@@ -2,19 +2,19 @@
 
 ## Project structure:
 Below main "taskflow" folder there is a "main" file, "static" folder(space for a fronted which is empty) and "app" folder where all features take place and work together:<br />
-    -api(endopints, dependecy, authorization, authtentication table creation if not exists)<br />
+    -api(endpoints, dependency, authorization, authentication table creation if not exists)<br />
     -service(data processing)<br />
     -repository(updating database and fetching data from there, giving it to other "layers")<br />
     -models.py(pydantic models' spot, data validation)<br />
 ## JWT authorization:
-Takes place in api\routers\service\auth.py where token is created whith HS256 algorithm after finding a user. Afterwards, the token is returned to routers\auth.py where is a endpoint responsible for loggining in.
+Takes place in api\routers\service\auth.py where token is created with HS256 algorithm after finding a user. Afterward, the token is returned to routers\auth.py where is a endpoint responsible for logging in.
 ## Dependency Injection:
 Dependency injection remains in routers/dependency.py. Database connection(get_db), Authentication(current_user) and Authorization(current_admin_user, checks whether a user is admin and has access for a targeted endpoint) of this project rely on this file.
-The current_admin_user() has the injected current_user() which means the function first authenticates a user, than checks his role and decides whether to raise 403 Error "Forbidden" or execute the endpoint.
+The current_admin_user() has the injected current_user() which means the function first authenticates a user, then checks his role and decides whether to raise 403 Error "Forbidden" or execute the endpoint.
 ## Data validation:
-Models are stored in app\moddels.py. There are two classes: UserCreation and TaskCreation(they both might speak for themselves). These several models control lentgh of all the string values while creating user or task(tasks' description is an exception).
+Models are stored in app\models.py. There are two classes: UserCreation and TaskCreation(they both might speak for themselves). These several models control length of all the string values while creating user or task(tasks' description is an exception).
 ## Admin/non-admin:
-In users table, there's a "is_admin" which can either 1(admin) or 0(non-admin). In repository\users.py the value is examined and numbers are transformed into a bulean type value. Admin users can see tasks for other users', delete both users or tasks,
+In users table, there's an "is_admin" which can either 1(admin) or 0(non-admin). In repository\users.py the value is examined and numbers are transformed into a boolean type value. Admin users can see tasks for other users', delete both users or tasks,
 get a list of all admins and ascend non-admin users.
 ## Database operating:
-The aiosqlite library commits all the database manipulations. Database connection is created by dependency and creates tasks and users tables if they weren't yet. I prefer aqiosqlite thanks for it's simple simplicity.
+The aiosqlite library commits all the database manipulations. Database connection is created by dependency and creates tasks and users tables if they weren't yet. I prefer aqiosqlite thanks for its simple simplicity.
